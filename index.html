@@ -191,6 +191,40 @@
   .uc-stats{font-family:"Pretendard",sans-serif;font-size:11.5px;color:#a9bbe6}
   .uc-btns{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
   .uc-btns .btn{min-height:44px;font-size:12.5px;padding:2px 8px;min-width:92px}
+  /* ===== 본능(TALENT) ===== */
+  .talent-btn{display:flex;align-items:center;gap:5px;width:100%;min-height:44px;margin-top:4px;padding:4px 9px;border-radius:11px;border:1.5px solid #6d59d6;
+    background:linear-gradient(180deg,rgba(112,84,222,.45),rgba(28,20,74,.8));color:#f0e9ff;font-family:"Jua",sans-serif;font-size:13px;
+    transition:transform .07s,filter .12s;text-align:left}
+  .talent-btn:active{transform:scale(.97);filter:brightness(1.18)}
+  .talent-btn .tb-ico{color:#ffd23f;font-size:13px;text-shadow:0 0 8px rgba(255,210,63,.7)}
+  .talent-btn .tb-badge{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:#ffe27a;white-space:nowrap}
+  .tal-hero{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;border:1.5px solid #4a3e9e;
+    background:radial-gradient(90% 130% at 0% 0%,rgba(140,110,255,.32),transparent 65%),#0c1538}
+  .tal-hero img{width:58px;height:52px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
+  .tal-title{font-family:"Jua",sans-serif;font-size:16.5px;color:#fff;line-height:1.25}
+  .tal-title small{font-family:"Pretendard",sans-serif;font-size:10.5px;font-weight:700;color:#d3bcff;margin-left:4px;
+    padding:1px 6px;border-radius:999px;background:rgba(181,140,255,.2)}
+  .tal-sub{font-family:"Pretendard",sans-serif;font-size:11px;color:#a9b8e8;line-height:1.4;margin-top:2px}
+  .tal-sub b{color:#ffe27a;font-family:"JetBrains Mono",monospace}
+  .tal-np{flex-shrink:0;text-align:right;padding:5px 9px;border-radius:11px;background:#0a1230;border:1px solid #2d4a8f}
+  .tal-np i{display:block;font-style:normal;font-family:"Pretendard",sans-serif;font-size:10px;color:#8ea3d6}
+  .tal-np b{font-family:"JetBrains Mono",monospace;font-size:17px;color:#8ceeff}
+  .tal-list{display:flex;flex-direction:column;gap:7px}
+  .tal-row{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:13px;border:1.5px solid #26386f;
+    background:linear-gradient(100deg,rgba(24,36,84,.92),rgba(11,19,48,.94))}
+  .tal-row.maxed{border-color:#7a6520;background:linear-gradient(100deg,rgba(60,46,10,.7),rgba(18,15,34,.94))}
+  .tal-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .tal-head{display:flex;align-items:center;gap:5px;min-width:0}
+  .tal-ico{width:22px;height:22px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 30%,#e4d4ff,#7c4fe0 60%,#2e1a72);font-family:"Black Han Sans",sans-serif;font-size:11px;color:#fff}
+  .tal-name{font-size:13.5px;color:#fff;white-space:nowrap}
+  .tal-lv{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:#d3bcff;white-space:nowrap}
+  .tal-lv i{font-style:normal;color:#7f90c4;font-weight:400}
+  .tal-eff{font-family:"Pretendard",sans-serif;font-size:11.5px;color:#a9b8e8;line-height:1.35}
+  .tal-eff b{color:#8ceeff}
+  .tal-eff b.nx{color:#ffe27a}
+  .tal-up{flex-shrink:0;min-width:74px;min-height:48px;font-size:12.5px;padding:2px 6px;line-height:1.12}
+  .tal-up .sub{font-size:10px}
   .passive-card{display:flex;flex-direction:column;gap:5px;padding:10px 11px;border-radius:14px;border:1.5px solid var(--line);
     background:linear-gradient(100deg,rgba(22,38,84,.9),rgba(11,20,48,.92))}
   .passive-top{display:flex;align-items:center;gap:8px}
@@ -296,6 +330,8 @@
   .st-sub{font-family:"Pretendard",sans-serif;font-size:11px;color:var(--muted);line-height:1.35}
   .st-btns{display:grid;grid-template-columns:1fr 1.15fr 0.8fr;gap:4px}
   .st-btns .btn{min-height:44px;font-size:12px;padding:2px 4px;min-width:0;border-radius:10px}
+  .st-btns .np-col{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+  .st-btns .np-col i{font-style:normal;font-family:"Pretendard",sans-serif;font-size:8.5px;font-weight:600;opacity:.78;white-space:nowrap}
 
   /* unit detail */
   .ud-hero{position:relative;border-radius:16px;overflow:hidden;padding:14px 12px 10px;display:flex;align-items:center;gap:12px;
@@ -743,6 +779,18 @@
   ];
   const PASSIVE_MAX = 10;
 
+  /* 본능(Talent) 4종 — 유닛별 NP 강화, Lv.0~10, 저장 키 totadi_nc_talents */
+  const TALENT_MAX = 10;
+  const TALENT_DEFS = [
+    { key:'atk',  ico:'攻', name:'기본 공격력 UP', pct:2,  sign:1, per:0.02 },
+    { key:'hp',   ico:'體', name:'기본 체력 UP',   pct:2,  sign:1, per:0.02 },
+    { key:'spd',  ico:'速', name:'이동 속도 UP',   pct:5,  sign:1, per:0.05 },
+    { key:'cost', ico:'財', name:'생산 비용 할인', pct:3,  sign:-1, per:0.03 }
+  ];
+  /* 현재 레벨 → 다음 레벨 강화 NP 비용 (Lv.1 2NP … Lv.10 12NP) */
+  const TALENT_COST = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
+  const talentEffText = (td, lv) => (lv <= 0 ? '0%' : (td.sign > 0 ? '+' : '-') + (lv * td.pct) + '%');
+
   /* 보물 능력치 */
   const TSTAT = {
     wallet:      { name:'지갑 용량' },
@@ -1094,7 +1142,8 @@
     stamina:'totadi_nc_stamina', units:'totadi_nc_units', passives:'totadi_nc_passives',
     storage:'totadi_nc_storage', deck:'totadi_nc_deck', stages:'totadi_nc_stages',
     treasures:'totadi_nc_treasures', guide:'totadi_nc_guide_claimed', rank:'totadi_nc_rank_claimed',
-    missions:'totadi_nc_missions', flags:'totadi_nc_flags'
+    missions:'totadi_nc_missions', flags:'totadi_nc_flags',
+    talents:'totadi_nc_talents'
   };
   const nfmt = n => Math.floor(Number(n) || 0).toLocaleString('ko-KR');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1129,6 +1178,7 @@
     overflow: loadNum(K.overflow, 0),
     units: loadJson(K.units, null) || JSON.parse(JSON.stringify(DEFAULT_UNITS)),
     passives: loadJson(K.passives, {}),
+    talents: (() => { const t = loadJson(K.talents, {}); return (t && typeof t === 'object' && !Array.isArray(t)) ? t : {}; })(),
     storage: (() => { const a = loadJson(K.storage, []); return Array.isArray(a) ? a : []; })(),
     deck: (() => {
       const d = loadJson(K.deck, null);
@@ -1172,6 +1222,7 @@
     overflow: () => saveNum(K.overflow, S.overflow),
     units: () => saveJson(K.units, S.units),
     passives: () => saveJson(K.passives, S.passives),
+    talents: () => saveJson(K.talents, S.talents),
     storage: () => saveJson(K.storage, S.storage),
     deck: () => saveJson(K.deck, S.deck),
     stages: () => saveJson(K.stages, S.stages),
@@ -1187,6 +1238,21 @@
      파생 계산 — 패시브 + 보물
      ============================================================ */
   function pLv(id) { const v = Number(S.passives[id]); return Number.isFinite(v) ? clamp(v, 0, PASSIVE_MAX) : 0; }
+
+  /* 유닛 본능 — { [unitId]: { atk, hp, spd, cost } } 0~10 */
+  function talentOf(id) {
+    const raw = S.talents[id];
+    const out = { atk:0, hp:0, spd:0, cost:0 };
+    if (raw && typeof raw === 'object') {
+      TALENT_DEFS.forEach(td => {
+        const v = Number(raw[td.key]);
+        out[td.key] = Number.isFinite(v) ? clamp(Math.floor(v), 0, TALENT_MAX) : 0;
+      });
+    }
+    return out;
+  }
+  function talentLv(id, key) { return talentOf(id)[key] || 0; }
+  function talentTotal(id) { const t = talentOf(id); return t.atk + t.hp + t.spd + t.cost; }
 
   /* 기지 업그레이드 레벨 합계 / 진화 단계 (저장 키 totadi_nc_passives 그대로 사용) */
   function baseUpgLv() { return BASE_UPG_IDS.reduce((n, id) => n + pLv(id), 0); }
@@ -1263,12 +1329,14 @@
     const eff = lv + plus;
     const lvMult = 1 + 0.11 * (eff - 1);
     const evoMult = evo === 1 ? 1 : evo === 2 ? 1.6 : 2.4;
+    const tl = talentOf(def.id);
     return {
-      lv, plus, eff, evo,
-      atk: Math.round(def.atk * lvMult * evoMult * b.unitAtk),
-      hp: Math.round(def.hp * lvMult * evoMult * b.unitHp),
+      lv, plus, eff, evo, tl,
+      atk: Math.round(def.atk * lvMult * evoMult * b.unitAtk * (1 + tl.atk * 0.02)),
+      hp: Math.round(def.hp * lvMult * evoMult * b.unitHp * (1 + tl.hp * 0.02)),
       cd: def.cd / b.research,
-      cost: def.cost,
+      cost: Math.max(10, Math.round(def.cost * (1 - tl.cost * 0.03))),
+      speed: Math.round(def.speed * (1 + tl.spd * 0.05) * 10) / 10,
       range: def.range
     };
   }
@@ -1736,7 +1804,7 @@
           <span class="slot-idx">${i + 1}</span>${st.evo > 1 ? `<span class="slot-evo">${st.evo}진</span>` : ''}
           <img src="${def.spr}" style="filter:${st.evo >= 3 ? 'drop-shadow(0 0 4px #ffd23f)' : st.evo === 2 ? 'drop-shadow(0 0 4px ' + rarColor(def.rar) + ')' : 'none'}" alt="">
           <span class="slot-name">${def.name}</span>
-          <span class="slot-cost">${def.cost}</span>
+          <span class="slot-cost">${st.cost}</span>
         </button>`;
       }
       return `<button class="slot ${deckSel === i ? 'sel' : ''}" data-slot="${i}" type="button">
@@ -1753,7 +1821,7 @@
       return `<button class="roster-item ${inDeck ? 'in-deck' : ''}" data-unit="${id}" type="button" style="--rc:${rarColor(def.rar)}">
         <img src="${def.spr}" alt="">
         <span class="ri-name">${def.name}</span>
-        <span class="ri-lv">Lv.${st.lv}${st.plus ? '+' + st.plus : ''} · ${def.cost}</span>
+        <span class="ri-lv">Lv.${st.lv}${st.plus ? '+' + st.plus : ''} · ${st.cost}</span>
       </button>`;
     }).join('') || '<div class="empty-note">보유 유닛이 없습니다</div>';
 
@@ -1842,6 +1910,7 @@
         <div class="uc-name">${def.name} <small>Lv.${st.lv}${st.plus ? '+' + st.plus : ''} · ${st.evo}진</small></div>
         <div class="uc-stats">HP ${nfmt(st.hp)} · ATK ${nfmt(st.atk)} · 사거리 ${def.range} · 쿨 ${st.cd.toFixed(1)}s</div>
         <div class="tiny">${rarChipMini(def.rar)} ${evoHint || def.evo[st.evo - 1]}</div>
+        <button class="talent-btn" data-act="talent" data-uid="${def.id}" type="button"><span class="tb-ico">✦</span><span>본능</span><span class="tb-badge">${talentTotal(def.id)}/40</span></button>
       </div>
       <div class="uc-btns">
         ${st.lv < UNIT_MAX_LV
@@ -1854,6 +1923,64 @@
     </div>`;
   }
   const rarChipMini = r => `<span class="chip" style="background:rgba(${rarRgb(r)},.16);color:${rarColor(r)};font-size:10px;padding:1px 5px">${RAR[r].name}</span>`;
+
+  /* ---------- 본능 강화 모달 (NP 사용) ---------- */
+  function talentRowHtml(def, td) {
+    const lv = talentLv(def.id, td.key);
+    const maxed = lv >= TALENT_MAX;
+    const curTxt = talentEffText(td, lv), nxtTxt = talentEffText(td, lv + 1);
+    const cost = maxed ? 0 : TALENT_COST[lv];
+    const can = !maxed && S.np >= cost;
+    const pips = Array.from({ length: TALENT_MAX }, (_, i) => `<span class="pip ${i < lv ? 'on' : ''}"></span>`).join('');
+    return `<div class="tal-row ${maxed ? 'maxed' : ''}">
+      <div class="tal-main">
+        <div class="tal-head"><span class="tal-ico">${td.ico}</span><span class="tal-name">${td.name}</span><span class="tal-lv">Lv.${lv}<i>/${TALENT_MAX}</i></span></div>
+        <div class="tal-eff">${maxed ? `현재 <b>${curTxt}</b> · 최대치 달성` : `현재 <b>${curTxt}</b> → 다음 <b class="nx">${nxtTxt}</b>`}</div>
+        <div class="pips">${pips}</div>
+      </div>
+      ${maxed
+        ? '<button class="btn ghost tal-up" type="button" disabled>MAX</button>'
+        : `<button class="btn ${can ? 'gold' : 'ghost'} tal-up" data-tal="${td.key}" type="button" ${can ? '' : 'disabled'}>+1 강화<br><span class="sub">${cost} NP</span></button>`}
+    </div>`;
+  }
+
+  function openTalentModal(id) {
+    const def = UNIT_BY_ID[id]; if (!def) return;
+    const u = S.units[id]; if (!u) { toast('보유한 유닛만 본능을 강화할 수 있어요'); return; }
+    const st = unitStats(def, u);
+    const tot = talentTotal(id);
+    const rows = TALENT_DEFS.map(td => talentRowHtml(def, td)).join('');
+    openModal(`
+      <div class="tal-hero" style="--rc:${rarColor(def.rar)}">
+        <img src="${def.spr}" alt="">
+        <div class="grow">
+          <div class="tal-title">${def.name}<small>본능</small></div>
+          <div class="tal-sub">합계 <b>Lv.${tot} / 40</b><br>HP ${nfmt(st.hp)} · ATK ${nfmt(st.atk)} · 속도 ${st.speed} · 코스트 ${st.cost}</div>
+        </div>
+        <div class="tal-np"><i>보유 NP</i><b>${nfmt(S.np)}</b></div>
+      </div>
+      <p class="m-desc">NP를 써서 <b>${def.name}</b>의 본능을 강화합니다. 레벨당 효과가 즉시 스탯과 전투에 반영됩니다.</p>
+      <div class="tal-list">${rows}</div>
+      <div class="m-actions one"><button class="btn ghost" data-close type="button">닫기</button></div>`);
+
+    modalBox.querySelectorAll('[data-tal]').forEach(b => b.addEventListener('click', () => {
+      const key = b.dataset.tal;
+      const td = TALENT_DEFS.find(x => x.key === key); if (!td) return;
+      const cur = talentLv(id, key);
+      if (cur >= TALENT_MAX) return;
+      const cost = TALENT_COST[cur];
+      if (S.np < cost) { sfx.err(); toast('NP가 부족합니다'); return; }
+      const next = talentOf(id); next[key] = cur + 1;
+      S.talents[id] = next;
+      S.np -= cost;
+      COMMIT.np(); COMMIT.talents();
+      sfx.upg();
+      const eff = talentEffText(td, cur + 1);
+      if (cur + 1 >= TALENT_MAX) toast(`✦ ${def.name} · ${td.name} Lv.${TALENT_MAX} MAX (${eff})!`, true);
+      else toast(`✦ ${def.name} · ${td.name} Lv.${cur + 1} (${eff})`);
+      updateHeader(); refresh(); openTalentModal(id);
+    }));
+  }
 
   /* ---------- 기지 업그레이드 (파워 업 탭 상단 전용 영역) ---------- */
   function baseUpgCardHtml(id) {
@@ -1899,8 +2026,8 @@
     });
     let body = '';
     if (powerSeg === 'unit') {
-      body = `<div class="pane-sub"><h3>보유 유닛 ${ownedIds.length}종</h3><span>보유 XP ${nfmt(S.xp)}</span></div>
-        <div class="tiny">· XP 레벨업: Lv.1~10 · 중복/한계돌파(+): 최대 +20<br>· Lv.10 달성 시 2진 진화, Lv.20 달성 시 3진 진화 (스탯 대폭 상승 + 오라)</div>
+      body = `<div class="pane-sub"><h3>보유 유닛 ${ownedIds.length}종</h3><span>보유 XP ${nfmt(S.xp)} · NP ${nfmt(S.np)}</span></div>
+        <div class="tiny">· XP 레벨업: Lv.1~10 · 중복/한계돌파(+): 최대 +20<br>· Lv.10 달성 시 2진 진화, Lv.20 달성 시 3진 진화 (스탯 대폭 상승 + 오라)<br>· 본능: 유닛 카드의 <b style="color:#d3bcff">✦ 본능</b> 버튼에서 NP로 공격력·체력·속도·코스트 4종을 Lv.10까지 강화</div> 
         <div class="upg-list" style="display:grid;gap:8px">${ownedIds.map(id => unitCardHtml(UNIT_BY_ID[id])).join('')}</div>`;
     } else {
       const rows = PASSIVES.map(p => {
@@ -1923,7 +2050,7 @@
         </div>`;
     }
     el.innerHTML = `
-      <div class="pane-head"><h2>파워 업</h2><p>기지·유닛·연합 패시브를 강화해 세계편을 돌파하세요.</p></div>
+      <div class="pane-head"><h2>파워 업</h2><p>기지·유닛·본능·연합 패시브를 강화해 세계편을 돌파하세요.</p></div>
       ${baseUpgSectionHtml()}
       <div class="seg">
         <button data-seg="unit" class="${powerSeg === 'unit' ? 'active' : ''}" type="button">유닛 강화</button>
@@ -1944,6 +2071,9 @@
       sfx.upg(); toast(`🏰 ${u.label} Lv.${lv + 1} (+${(lv + 1) * u.per}%)`);
       if (afterTier > beforeTier) toast(`✨ 기지 진화: ${BASE_TIER_NAMES[afterTier]}!`, true);
       updateHeader(); refresh();
+    }));
+    el.querySelectorAll('[data-act="talent"]').forEach(b => b.addEventListener('click', () => {
+      sfx.tap(); openTalentModal(b.dataset.uid);
     }));
     el.querySelectorAll('[data-act="lv"]').forEach(b => b.addEventListener('click', () => {
       const def = UNIT_BY_ID[b.dataset.uid]; const u = S.units[def.id];
@@ -2081,7 +2211,7 @@
 
       <div class="card storage-entry">
         <div class="se-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8ceeff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/></svg></div>
-        <div class="grow"><div style="font-size:15px;color:#fff">저장고</div><div class="tiny">뽑은 유닛·구슬 ${S.storage.length}개 보관 중 · 사용(+1) / XP / NP 교환</div></div>
+        <div class="grow"><div style="font-size:15px;color:#fff">저장고</div><div class="tiny">뽑은 유닛·구슬 ${S.storage.length}개 보관 중 · 사용(+1) / XP / NP(본능 강화용) 교환</div></div>
         <button class="btn cyan sm" id="openStorage" type="button">열기</button>
       </div>`;
 
@@ -2337,7 +2467,7 @@
           <div class="st-btns">
             <button class="btn cyan" data-st="use" data-i="${idx}" type="button">사용</button>
             <button class="btn ghost" data-st="xp" data-i="${idx}" type="button">XP +${nfmt(xpv)}</button>
-            <button class="btn ghost" data-st="np" data-i="${idx}" type="button">NP +${npv}</button>
+            <button class="btn ghost" data-st="np" data-i="${idx}" type="button"><span class="np-col">NP +${npv}<i>본능 강화용</i></span></button>
           </div></div>`;
       }
       const p = PASSIVES.find(x => x.id === it.id) || { name: '파란 구슬' };
@@ -2353,13 +2483,13 @@
         <div class="st-btns">
           <button class="btn cyan" data-st="use" data-i="${idx}" type="button">사용</button>
           <button class="btn ghost" data-st="xp" data-i="${idx}" type="button">XP +200</button>
-          <button class="btn ghost" data-st="np" data-i="${idx}" type="button">NP +1</button>
+          <button class="btn ghost" data-st="np" data-i="${idx}" type="button"><span class="np-col">NP +1<i>본능 강화용</i></span></button>
         </div></div>`;
     }).join('');
 
     openModal(`
       <h3>저장고 <span class="mono" style="font-size:14px;color:#8ceeff">${S.storage.length}개</span></h3>
-      <p class="m-desc">뽑은 유닛·구슬은 여기에 보관됩니다. <b>사용</b>하면 새 유닛 영입 또는 +1 강화, <b>XP</b>·<b>NP</b>로 바꾸거나 그대로 보관할 수 있어요.</p>
+      <p class="m-desc">뽑은 유닛·구슬은 여기에 보관됩니다. <b>사용</b>하면 새 유닛 영입 또는 +1 강화, <b>XP</b>·<b>NP</b>(본능 강화용)로 바꾸거나 그대로 보관할 수 있어요.</p>
       <div style="display:flex;flex-direction:column;gap:6px">${rows || '<div class="empty-note">저장고가 비어 있습니다. 뽑기를 해 보세요!</div>'}</div>
       <div class="m-actions one"><button class="btn ghost" data-close type="button">닫기</button></div>`);
 
@@ -2503,9 +2633,10 @@
       <div class="tiny" style="color:${owned ? '#9be7b5' : '#ff9daa'}">${owned ? '보유 중' : '미보유 — 뽑기 또는 스테이지 보상으로 획득'}</div>
       ${statRows}
       <div class="kv"><span>사거리</span><b>${def.range}</b></div>
-      <div class="kv"><span>이동 속도</span><b>${def.speed}</b></div>
+      <div class="kv"><span>이동 속도</span><b>${st.speed}</b></div>
       <div class="kv"><span>공격 간격 / 선딜 / 후딜</span><b>${def.rate}s / ${def.pre}s / ${def.post}s</b></div>
-      <div class="kv"><span>코스트 / 생산 쿨</span><b>${def.cost} / ${st.cd.toFixed(1)}s</b></div>
+      <div class="kv"><span>코스트 / 생산 쿨</span><b>${st.cost} / ${st.cd.toFixed(1)}s</b></div>
+      <div class="kv"><span>본능 합계</span><b>Lv.${talentTotal(id)} / 40</b></div>
       <div class="kv"><span>히트백(넉백) 횟수</span><b>${def.kb}회</b></div>
       <div class="kv"><span>최대 레벨</span><b>Lv.${UNIT_MAX_LV} + 한계돌파 ${UNIT_MAX_PLUS}</b></div>
       <div class="evo-row">${evoRow}</div>
@@ -2638,10 +2769,10 @@
     BT.deck.forEach((d, i) => {
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'b-unit';
-      btn.innerHTML = `<span class="bu-cdtime"></span><img src="${d.def.spr}" alt=""><span class="bu-name">${d.def.name}</span><span class="bu-cost">${d.def.cost}</span><div class="cd-ov" style="height:0%"></div><div class="bu-cdbar"><i></i></div>${d.st.evo > 1 ? `<span class="bu-evo">${d.st.evo}진</span>` : ''}`;
+      btn.innerHTML = `<span class="bu-cdtime"></span><img src="${d.def.spr}" alt=""><span class="bu-name">${d.def.name}</span><span class="bu-cost">${d.st.cost}</span><div class="cd-ov" style="height:0%"></div><div class="bu-cdbar"><i></i></div>${d.st.evo > 1 ? `<span class="bu-evo">${d.st.evo}진</span>` : ''}`;
       btn.addEventListener('click', () => spawnAlly(i));
       el.appendChild(btn);
-      deckButtons.push({ btn, cdEl: btn.querySelector('.cd-ov'), barEl: btn.querySelector('.bu-cdbar i'), timeEl: btn.querySelector('.bu-cdtime'), cost: d.def.cost, cdMax: Math.max(0.2, d.st.cd) });
+      deckButtons.push({ btn, cdEl: btn.querySelector('.cd-ov'), barEl: btn.querySelector('.bu-cdbar i'), timeEl: btn.querySelector('.bu-cdtime'), cost: d.st.cost, cdMax: Math.max(0.2, d.st.cd) });
     });
     const pg = document.getElementById('bDeckPg');
     pg.innerHTML = deckPages > 1 ? Array.from({ length: deckPages }, (_, p) => `<button type="button" data-p="${p}" class="${p === deckPage ? 'on' : ''}">${p + 1}</button>`).join('') : '';
@@ -2666,7 +2797,7 @@
     const kb = def.kb;
     return {
       def, isAlly, lane, x,
-      hp: st.hp, maxHp: st.hp, atk: st.atk, evo: st.evo || 1,
+      hp: st.hp, maxHp: st.hp, atk: st.atk, evo: st.evo || 1, speed: (st.speed || def.speed),
       kb, kbLeft: kb, nextKb: st.hp * (kb - 1) / kb,
       state: 'idle', t: 0, cd: 0.12 + Math.random() * 0.25,
       walk: Math.random() * 6.28, flash: 0, slow: 0, lunge: 0,
@@ -2677,8 +2808,8 @@
   function spawnAlly(slot) {
     if (!BT || BT.ended) return;
     const d = BT.deck[slot]; if (!d) return;
-    if (BT.money < d.def.cost || BT.cds[slot] > 0 || deployCount() >= MAX_DEPLOY) return;
-    BT.money -= d.def.cost;
+    if (BT.money < d.st.cost || BT.cds[slot] > 0 || deployCount() >= MAX_DEPLOY) return;
+    BT.money -= d.st.cost;
     BT.cds[slot] = Math.max(0.3, d.st.cd);
     sfx.spawn();
     const lane = Math.floor(Math.random() * 3);
@@ -2778,7 +2909,7 @@
         BT.autoT = 0.32;
         for (let i = 0; i < BT.deck.length; i++) {
           const d = BT.deck[i];
-          if (BT.money >= d.def.cost && BT.cds[i] <= 0 && deployCount() < MAX_DEPLOY) spawnAlly(i);
+          if (BT.money >= d.st.cost && BT.cds[i] <= 0 && deployCount() < MAX_DEPLOY) spawnAlly(i);
         }
       }
     }
@@ -2845,7 +2976,7 @@
         if (u.cd <= 0) { u.state = 'windup'; u.t = u.def.pre; u.lunge = 0.7; }
         return;
       }
-      u.x = Math.min(ENEMY_BASE_X - 24, u.x + u.def.speed * WSCALE * dt);
+      u.x = Math.min(ENEMY_BASE_X - 24, u.x + u.speed * WSCALE * dt);
       u.walk += dt * 9; u.moving = true;
     } else {
       let target = null;
@@ -2859,7 +2990,7 @@
         if (u.cd <= 0) { u.state = 'windup'; u.t = u.def.pre; u.lunge = 1; }
         return;
       }
-      const spd = u.def.speed * WSCALE * (u.slow > 0 ? 0.52 : 1);
+      const spd = u.speed * WSCALE * (u.slow > 0 ? 0.52 : 1);
       u.x = Math.max(ALLY_BASE_X + 24, u.x - spd * dt);
       u.walk += dt * 8.5; u.moving = true;
     }
