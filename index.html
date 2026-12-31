@@ -622,6 +622,14 @@
     .controls{padding-top:4px}
   }
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="토타디 대전쟁">
+<meta name="theme-color" content="#0b1024">
 </head>
 <body>
 <div id="app">
@@ -4425,6 +4433,9 @@
   updateHeader();
 })();
 
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js');
 </script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+{
+  "name": "토타디 대전쟁",
+  "short_name": "토타디 대전쟁",
+  "description": "타이탄 코어를 모아 연합을 키우는 토타디 대전쟁",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1024",
+  "theme_color": "#0b1024",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
