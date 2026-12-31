@@ -1,7 +1,7 @@
 /* 토타디 대전쟁 — 오프라인 캐시 Service Worker
    전략: 네트워크 우선(network-first) → 실패 시 캐시 반환.
    성공한 응답은 매번 캐시에 덮어써서 온라인일 때는 항상 최신 버전이 반영된다. */
-const CACHE_VERSION = 'totadi-war-v1';
+const CACHE_VERSION = 'totadi-war-v2';
 
 const PRECACHE = [
   './',
